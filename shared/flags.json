@@ -1,0 +1,79 @@
+{
+  "flags": [
+    {
+      "key": "banner.holiday",
+      "kind": "boolean",
+      "variations": [{ "key": "off", "value": false }, { "key": "on", "value": true }],
+      "config": { "enabled": true, "offVariation": "off", "fallthrough": { "variation": "on" }, "version": 1 }
+    },
+    {
+      "key": "maintenance.mode",
+      "kind": "boolean",
+      "variations": [{ "key": "off", "value": false }, { "key": "on", "value": true }],
+      "config": { "enabled": false, "offVariation": "off", "fallthrough": { "variation": "on" }, "version": 1 }
+    },
+    {
+      "key": "search.new-ranking",
+      "kind": "boolean",
+      "variations": [{ "key": "off", "value": false }, { "key": "on", "value": true }],
+      "config": {
+        "enabled": true,
+        "offVariation": "off",
+        "fallthrough": { "rollout": [{ "variation": "on", "weight": 30000 }, { "variation": "off", "weight": 70000 }] },
+        "version": 1
+      }
+    },
+    {
+      "key": "checkout.layout",
+      "kind": "string",
+      "variations": [
+        { "key": "classic", "value": "classic" },
+        { "key": "one-page", "value": "one-page" },
+        { "key": "express", "value": "express" }
+      ],
+      "config": {
+        "enabled": true,
+        "offVariation": "classic",
+        "targets": { "express": ["user-qa"] },
+        "rules": [
+          {
+            "id": "paid-plans",
+            "description": "Pro and Team customers get the one-page checkout",
+            "clauses": [{ "attribute": "plan", "op": "in", "values": ["pro", "team"] }],
+            "serve": { "variation": "one-page" }
+          }
+        ],
+        "fallthrough": { "variation": "classic" },
+        "version": 1
+      }
+    },
+    {
+      "key": "beta.dashboard",
+      "kind": "boolean",
+      "variations": [{ "key": "off", "value": false }, { "key": "on", "value": true }],
+      "config": {
+        "enabled": true,
+        "offVariation": "off",
+        "rules": [
+          {
+            "id": "staff",
+            "description": "Everyone at Rollout Lab",
+            "clauses": [{ "attribute": "email", "op": "endsWith", "values": ["@rolloutlab.dev"] }],
+            "serve": { "variation": "on" }
+          },
+          {
+            "id": "eu-beta",
+            "description": "Germany and the Netherlands, app version 2.5 or later",
+            "clauses": [
+              { "attribute": "country", "op": "in", "values": ["DE", "NL"] },
+              { "attribute": "appVersion", "op": "semverLt", "values": ["2.5.0"], "negate": true }
+            ],
+            "serve": { "variation": "on" }
+          }
+        ],
+        "fallthrough": { "variation": "off" },
+        "version": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "rolloutlab-example-node",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Rollout Lab example app for Node.js: flags, targeting, rollouts and experiments.",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@rolloutlab/js": "^0.2.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

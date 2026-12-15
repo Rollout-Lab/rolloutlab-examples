@@ -1,0 +1,50 @@
+Rollout Lab example app (offline demo flags)
+
+user-ana  plan=free  country=US  appVersion=2.5.0  email=ana@example.com
+  banner.holiday      true      FALLTHROUGH
+  maintenance.mode    false     OFF
+  search.new-ranking  false     FALLTHROUGH rollout
+  checkout.layout     classic   FALLTHROUGH
+  beta.dashboard      false     FALLTHROUGH
+
+user-ben  plan=pro  country=DE  appVersion=2.5.1  email=ben@example.com
+  banner.holiday      true      FALLTHROUGH
+  maintenance.mode    false     OFF
+  search.new-ranking  true      FALLTHROUGH rollout
+  checkout.layout     one-page  RULE_MATCH paid-plans
+  beta.dashboard      true      RULE_MATCH eu-beta
+
+user-chen  plan=team  country=NL  appVersion=2.3.0  email=chen@example.com
+  banner.holiday      true      FALLTHROUGH
+  maintenance.mode    false     OFF
+  search.new-ranking  false     FALLTHROUGH rollout
+  checkout.layout     one-page  RULE_MATCH paid-plans
+  beta.dashboard      false     FALLTHROUGH
+
+user-dara  plan=free  country=DE  appVersion=3.0.0  email=dara@example.com
+  banner.holiday      true      FALLTHROUGH
+  maintenance.mode    false     OFF
+  search.new-ranking  true      FALLTHROUGH rollout
+  checkout.layout     classic   FALLTHROUGH
+  beta.dashboard      true      RULE_MATCH eu-beta
+
+user-eli  plan=free  country=US  appVersion=2.5.0  email=eli@rolloutlab.dev
+  banner.holiday      true      FALLTHROUGH
+  maintenance.mode    false     OFF
+  search.new-ranking  false     FALLTHROUGH rollout
+  checkout.layout     classic   FALLTHROUGH
+  beta.dashboard      true      RULE_MATCH staff
+
+user-qa  plan=free  country=GB  appVersion=2.5.0  email=qa@example.com
+  banner.holiday      true      FALLTHROUGH
+  maintenance.mode    false     OFF
+  search.new-ranking  false     FALLTHROUGH rollout
+  checkout.layout     express   TARGET_MATCH
+  beta.dashboard      false     FALLTHROUGH
+
+As user-ben:
+  Show the holiday banner
+  Search ranking: new
+  Checkout: one-page
+  Dashboard: beta
+  Tracked checkout.completed (49)
