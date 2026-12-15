@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <!-- In the Rollout Lab monorepo this builds against the SDK source; everywhere else it uses the NuGet package. -->
+  <ItemGroup Condition="Exists('../../packages/dotnet/src/RolloutLab/RolloutLab.csproj')">
+    <ProjectReference Include="../../packages/dotnet/src/RolloutLab/RolloutLab.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="!Exists('../../packages/dotnet/src/RolloutLab/RolloutLab.csproj')">
+    <PackageReference Include="RolloutLab" Version="0.1.*" />
+  </ItemGroup>
+</Project>

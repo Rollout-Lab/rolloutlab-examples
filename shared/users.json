@@ -1,0 +1,8 @@
+[
+  { "key": "user-ana", "plan": "free", "country": "US", "appVersion": "2.5.0", "email": "ana@example.com" },
+  { "key": "user-ben", "plan": "pro", "country": "DE", "appVersion": "2.5.1", "email": "ben@example.com" },
+  { "key": "user-chen", "plan": "team", "country": "NL", "appVersion": "2.3.0", "email": "chen@example.com" },
+  { "key": "user-dara", "plan": "free", "country": "DE", "appVersion": "3.0.0", "email": "dara@example.com" },
+  { "key": "user-eli", "plan": "free", "country": "US", "appVersion": "2.5.0", "email": "eli@rolloutlab.dev" },
+  { "key": "user-qa", "plan": "free", "country": "GB", "appVersion": "2.5.0", "email": "qa@example.com" }
+]

@@ -1,0 +1,13 @@
+{
+    "name": "rolloutlab/example-php",
+    "description": "Rollout Lab example app for PHP",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": ">=8.1",
+        "rolloutlab/rolloutlab": "^0.1"
+    },
+    "scripts": {
+        "start": "php demo.php"
+    }
+}

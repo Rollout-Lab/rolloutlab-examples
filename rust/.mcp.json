@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "rolloutlab": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "rolloutlab@latest",
+        "mcp"
+      ]
+    }
+  }
+}
