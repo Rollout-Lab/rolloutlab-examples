@@ -1,0 +1,4 @@
+
+[mcp_servers.rolloutlab]
+command = "npx"
+args = ["-y", "rolloutlab@latest", "mcp"]
